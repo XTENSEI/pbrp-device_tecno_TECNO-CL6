@@ -6,3 +6,6 @@
 
 # Inherit from mt6789-common
 $(call inherit-product, device/transsion/mt6789-common/common.mk)
+
+# OrangeFox
+OF_MAINTAINER := XTENSEI
