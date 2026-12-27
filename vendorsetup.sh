@@ -19,13 +19,6 @@
 # Please maintain this if you use this script or any part of it
 #
 
-# Android 16 MT6789 common
-mkdir -p device/transsion
-if [ ! -d device/transsion/mt6789-common ]; then
-	git clone https://github.com/transsion-custom-recovery-6-12/twrp-device_transsion_mt6789-common.git \
-		-b twrp-16.0-tos16 device/transsion/mt6789-common || exit 1
-fi
-
 # OrangeFox helpers
 export FOX_USE_TAR_BINARY=1
 export FOX_USE_SED_BINARY=1
