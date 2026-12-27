@@ -4,11 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from TECNO-CLA5device
-$(call inherit-product, device/tecno/TECNO-CL6/device.mk)
+# Inherit from TECNO-CL6 device
+$(call inherit-product, device/tecno/CL6/device.mk)
 
-# Inherit some common TWRP stuff.
-$(call inherit-product, vendor/pb/config/common.mk)
+# Inherit OrangeFox common configs
+$(call inherit-product, vendor/twrp/config/common.mk)
 
 # Product Specifics
 PRODUCT_NAME := twrp_CL6
