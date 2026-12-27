@@ -9,6 +9,9 @@ DEVICE_PATH := device/tecno/CL6
 # Inherit from mt6789-common
 include device/transsion/mt6789-common/BoardConfigCommon.mk
 
+# Properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+
 # Display
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2436
