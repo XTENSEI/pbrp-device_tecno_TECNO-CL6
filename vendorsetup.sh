@@ -19,14 +19,6 @@
 # Please maintain this if you use this script or any part of it
 #
 
-# OrangeFox helpers
-export FOX_USE_TAR_BINARY=1
-export FOX_USE_SED_BINARY=1
-export FOX_USE_BASH_SHELL=1
-export FOX_USE_XZ_UTILS=1
-export FOX_USE_NANO_EDITOR=1
-export FOX_ENABLE_APP_MANAGER=1
-
 apply_CL6_patch() {
 	local tree="$1"
 	local patch="$2"
