@@ -6,7 +6,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE), TECNO-CL6)
+ifeq ($(TARGET_DEVICE), CL6)
 
 include $(call all-subdir-makefiles,$(LOCAL_PATH))
 
