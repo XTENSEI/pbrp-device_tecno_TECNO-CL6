@@ -19,6 +19,37 @@
 # Please maintain this if you use this script or any part of it
 #
 
+FDEVICE="CL6"
+
+# OrangeFox build variables. FOX_* must be environment variables, so they are
+# exported here and this script is sourced before lunch.
+if [ -z "$1" -a -z "$FOX_BUILD_DEVICE" ]; then
+	case "${BASH_SOURCE[0]}${0}" in
+		*"/CL6/"*) FOX_BUILD_DEVICE="$FDEVICE" ;;
+	esac
+fi
+
+if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
+	export LC_ALL="C"
+	export ALLOW_MISSING_DEPENDENCIES=true
+	export FOX_BUILD_DEVICE=CL6
+	export FOX_BUILD_TYPE=Unofficial
+	export FOX_ENABLE_APP_MANAGER=1
+	export FOX_USE_BASH_SHELL=1
+	export FOX_USE_TAR_BINARY=1
+	export FOX_USE_SED_BINARY=1
+	export FOX_USE_GREP_BINARY=1
+	export FOX_USE_BUSYBOX_BINARY=1
+	export FOX_USE_LZ4_BINARY=1
+	export FOX_USE_ZSTD_BINARY=1
+	export FOX_USE_DATE_BINARY=1
+	export FOX_USE_XZ_UTILS=1
+	export FOX_USE_FSCK_EROFS_BINARY=1
+	export FOX_DELETE_AROMAFM=1
+	export FOX_SETTINGS_ROOT_DIRECTORY=/data/recovery
+	export FOX_MISCELLANEOUS_ROOT_DIRECTORY=/sdcard
+fi
+
 apply_CL6_patch() {
 	local tree="$1"
 	local patch="$2"

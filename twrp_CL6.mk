@@ -17,6 +17,9 @@ $(call inherit-product, vendor/twrp/config/common.mk)
 # Inherit from CL6 device
 $(call inherit-product, device/tecno/CL6/device.mk)
 
+# Inherit OrangeFox-specific settings
+$(call inherit-product-if-exists, $(DEVICE_PATH)/fox_CL6.mk)
+
 PRODUCT_DEVICE := CL6
 PRODUCT_NAME := twrp_CL6
 PRODUCT_BRAND := TECNO
