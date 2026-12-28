@@ -35,7 +35,7 @@ git clone -b fox-14.1 https://github.com/XTENSEI/pbrp-device_tecno_TECNO-CL6 \
     device/tecno/CL6
 ```
 
-`vendorsetup.sh` clones the Android 16 MT6789 common tree and applies the source patches.
+`vendorsetup.sh` sets the OrangeFox build variables and applies the source patches.
 
 ## Build
 
@@ -46,12 +46,12 @@ lunch twrp_CL6-ap2a-eng
 mka adbd vendorbootimage
 ```
 
-The image is `out/target/product/TECNO-CL6/vendor_boot.img`.
+The image is `out/target/product/CL6/vendor_boot.img`.
 
 ## Flash
 
 ```bash
-fastboot flash vendor_boot out/target/product/TECNO-CL6/vendor_boot.img
+fastboot flash vendor_boot out/target/product/CL6/vendor_boot.img
 ```
 
 Keep a copy of the stock `vendor_boot.img` to restore.
