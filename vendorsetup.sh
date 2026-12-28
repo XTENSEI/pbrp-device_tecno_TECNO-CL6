@@ -48,6 +48,19 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export FOX_DELETE_AROMAFM=1
 	export FOX_SETTINGS_ROOT_DIRECTORY=/data/recovery
 	export FOX_MISCELLANEOUS_ROOT_DIRECTORY=/sdcard
+	export FOX_AB_DEVICE=1
+	export FOX_VIRTUAL_AB_DEVICE=1
+	export FOX_VENDOR_BOOT_RECOVERY=1
+	export FOX_INSTALLER_VENDOR_BOOT_RAMDISK_INSTALL=0
+	export FOX_RECOVERY_VENDOR_BOOT_PARTITION="/dev/block/by-name/vendor_boot"
+	export FOX_RECOVERY_SYSTEM_PARTITION="/dev/block/mapper/system"
+	export FOX_RECOVERY_VENDOR_PARTITION="/dev/block/mapper/vendor"
+	OF_MAINTAINER_TREE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+	export OF_MAINTAINER_AVATAR="$OF_MAINTAINER_TREE/maintainer_avatar.png"
+	OF_THEME_ABOUT="$(gettop 2>/dev/null || true)/bootable/recovery/gui/theme/portrait_hdpi/images/Default/About"
+	if [ -f "$OF_MAINTAINER_AVATAR" ] && [ -d "$OF_THEME_ABOUT" ]; then
+		cp -f "$OF_MAINTAINER_AVATAR" "$OF_THEME_ABOUT/maintainer.png"
+	fi
 fi
 
 apply_CL6_patch() {
