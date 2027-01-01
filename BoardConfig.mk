@@ -91,10 +91,10 @@ BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 
 # Empty RECOVERY fragment: the bootloader only enters recovery mode when
 # vendor_boot contains a RECOVERY-type ramdisk entry. All recovery files
-# are in the platform ramdisk above.
-BOARD_VENDOR_RAMDISK_FRAGMENTS := emptyrecovery
-BOARD_VENDOR_RAMDISK_FRAGMENT.emptyrecovery.MKBOOTIMG_ARGS := --ramdisk_type RECOVERY
-BOARD_VENDOR_RAMDISK_FRAGMENT.emptyrecovery.PREBUILT := $(DEVICE_PATH)/prebuilt/empty_recovery.cpio.zst
+# are in the platform ramdisk above. Use the stock fragment name "recovery".
+BOARD_VENDOR_RAMDISK_FRAGMENTS := recovery
+BOARD_VENDOR_RAMDISK_FRAGMENT.recovery.MKBOOTIMG_ARGS := --ramdisk_type RECOVERY
+BOARD_VENDOR_RAMDISK_FRAGMENT.recovery.PREBUILT := $(DEVICE_PATH)/prebuilt/empty_recovery.cpio.zst
 
 TARGET_NO_RECOVERY := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
