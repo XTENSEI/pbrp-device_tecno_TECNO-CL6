@@ -50,11 +50,19 @@ The image is `out/target/product/CL6/vendor_boot.img`.
 
 ## Flash
 
+The bootloader must be unlocked. Back up the stock `vendor_boot.img` before flashing.
+Use the raw `vendor_boot.img`, not the zip and not a zip file renamed to `.img`.
+
 ```bash
 fastboot flash vendor_boot out/target/product/CL6/vendor_boot.img
+fastboot reboot recovery
 ```
 
-Keep a copy of the stock `vendor_boot.img` to restore.
+If the phone does not boot, restore the stock image:
+
+```bash
+fastboot flash vendor_boot stock_vendor_boot.img
+```
 
 ## About
 
